@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Watch Lingo </title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="index.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="toast" id="toast"></div>
+
+<nav>
+<div class="logo" onclick="showPage('home')">Watch Lingo</div>
+<ul class="nav-links">
+    <li><a class="active" id="nav-home" onclick="showPage('home')">Home</a></li>
+    <li><a id="nav-favorites" onclick="showPage('favorites')">Favorites</a></li>
+    <li><a id="nav-compare" onclick="showPage('compare')">Compare</a></li>
+</ul>
+<div class="nav-right">
+    <div class="search-wrapper">
+      <div class="search-bar">
+        <span><i class="fa-solid fa-magnifying-glass"></i></span>
+        <input type="text" id="globalSearch" placeholder="Search titles..." autocomplete="off">
+      </div>
+      <div class="search-results-dropdown" id="globalDropdown"></div>
+    </div>
+    <div class="icon-btn"><i class="fa-solid fa-bell"></i></div>
+    <div class="icon-btn"><i class="fa-solid fa-user"></i></div>
+  </div>
+</nav>
+ 
+
+<div class="layout">
+<aside>
+  <div class="sidebar-label">Library</div>
+  <div class="sidebar-sub">Curated Collection</div>
+  <div class="sidebar-item active" id="sb-movies" onclick="sidebarFilter('movies')">
+    <span class="si"><i class="fa-solid fa-clapperboard"></i></span> Movies
+  </div>
+  <div class="sidebar-item" id="sb-series" onclick="sidebarFilter('series')">
+    <span class="si"><i class="fa-solid fa-tv"></i></span> Series
+  </div>
+  <div class="sidebar-item" id="sb-books" onclick="sidebarFilter('books')">
+    <span class="si"><i class="fa-solid fa-book-open"></i></span> Books
+  </div>
+<footer style="margin-top: auto; padding: 2rem; font-size: 0.8rem; color: var(--text-muted); text-align: center;">
+  &copy; 2027 Watch Lingo. All rights reserved.<br>
+  Crafted with passion for cinephiles and bibliophiles alike.
+
+</footer>
+
+</aside>
+ 
+
+<main>
+ 
+  <div class="page active" id="page-home">
+ 
+
+    <div class="hero" id="heroSection">
+      <div class="hero-bg"></div>
+      <div class="hero-featured-card" id="heroPosterWrap">
+        <img id="heroPosterImg" src="" alt="">
+        <div class="hero-featured-overlay"></div>
+      </div>
+      <div class="hero-content">
+        <div class="hero-badge"><i class="fa-solid fa-star"></i> New Release</div>
+        <h1 class="hero-title" id="heroTitle">Discover Cinema</h1>
+        <p class="hero-desc" id="heroDesc">Explore masterpieces from around the world. Enhance your linguistic palette through the art of storytelling.</p>
+        <div class="hero-actions">
+          <button class="btn-primary" id="heroWatchBtn" onclick="openHeroModal()"><i class="fa-solid fa-play"></i> View Details</button>
+          <button class="btn-outline" onclick="addHeroToFavorites()"><i class="fa-solid fa-plus"></i> Add to Favorites</button>
+        </div>
+      </div>
+    </div>
+ 
+
+    <div class="section" id="moviesSection">
+      <div class="section-header">
+        <div>
+          <div class="section-title">Cinematic Immersion</div>
+          <div class="section-sub">Explore by Linguistic Difficulty</div>
+        </div>
+        <span class="view-all" onclick="sidebarFilter('movies')">View All Library →</span>
+      </div>
+      <div class="cards-grid" id="moviesGrid">
+        <div class="spinner"></div>
+      </div>
+    </div>
+ 
+
+    <div class="section" id="seriesSection">
+      <div class="section-header">
+        <div>
+          <div class="section-title">Narrative Journeys</div>
+          <div class="section-sub">Binge-Worthy Series</div>
+        </div>
+        <span class="view-all" onclick="sidebarFilter('series')">View All →</span>
+      </div>
+      <div class="cards-grid" id="seriesGrid">
+        <div class="spinner"></div>
+      </div>
+    </div>
+ 
+
+    <div class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-title">Lexicon Staples</div>
+          <div class="section-sub">Trending Books This Week</div>
+        </div>
+      </div>
+      <div style="display:grid; grid-template-columns: 1fr 200px; gap: 1.5rem; align-items: start;">
+        <div class="cards-grid" id="booksGrid">
+          <div class="spinner"></div>
+        </div>
+      </div>
+    </div>
+ 
+  </div>
+ 
+
+  <div class="page" id="page-favorites">
+    <div class="page-header">
+      <h1>My Favorites</h1>
+      <p>Your personal sanctuary of cinematic masterpieces and literary treasures.</p>
+      <div class="filter-tabs">
+        <button class="filter-tab active" onclick="favFilter('all', this)">All</button>
+        <button class="filter-tab" onclick="favFilter('movie', this)">Movies</button>
+        <button class="filter-tab" onclick="favFilter('series', this)">Series</button>
+        <button class="filter-tab" onclick="favFilter('book', this)">Books</button>
+      </div>
+    </div>
+    <div class="section">
+      <div class="cards-grid-wide" id="favGrid"></div>
+    </div>
+  </div>
+ 
+
+  <div class="page" id="page-compare">
+    <div class="compare-header">
+      <h2>Cinematic Duel</h2>
+      <p>Dissecting the narratives, technical brilliance, and linguistic nuances of two masterworks side-by-side.</p>
+    </div>
+ 
+    <div class="compare-grid">
+
+      <div class="compare-slot">
+        <div class="compare-slot-placeholder" id="compareImgA"><i class="fa-solid fa-clapperboard"></i></div>
+        <div class="compare-slot-body">
+          <div class="compare-badge current">Current Selection</div>
+          <div class="compare-slot-title" id="compareTitleA">Choose a title…</div>
+          <div style="position:relative">
+            <input class="compare-search-input" id="compareSearchA" placeholder="🔍 Change title..." autocomplete="off" style="padding-left:2.2rem">
+            <div class="search-results-dropdown" id="compareDropdownA"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="compare-slot">
+        <div class="compare-slot-placeholder" id="compareImgB"><i class="fa-solid fa-clapperboard"></i></div>
+        <div class="compare-slot-body">
+          <div class="compare-badge challenger">Challenger</div>
+          <div class="compare-slot-title" id="compareTitleB">Choose a title…</div>
+          <div style="position:relative">
+            <input class="compare-search-input" id="compareSearchB" placeholder="🔍 Compare with..." autocomplete="off" style="padding-left:2.2rem">
+            <div class="search-results-dropdown" id="compareDropdownB"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+ 
+
+    <div class="compare-table" id="compareTable" style="display:none">
+      <table>
+        <thead>
+          <tr>
+            <th>Metric</th>
+            <th id="cth-a">Title A</th>
+            <th id="cth-b">Title B</th>
+          </tr>
+        </thead>
+        <tbody id="compareBody"></tbody>
+      </table>
+    </div>
+ 
+  </div>
+ 
+</main>
+</div>
+ 
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
+  <div class="modal" id="modal">
+    <div class="modal-header">
+      <div id="modalPoster"></div>
+      <div class="modal-info">
+        <div class="modal-type" id="modalType"></div>
+        <div class="modal-title" id="modalTitle"></div>
+        <div class="modal-meta" id="modalMeta"></div>
+        <div class="modal-rating">
+          <div class="score" id="modalScore">-</div>
+          <div id="modalStars" class="stars"></div>
+        </div>
+        <div class="modal-actions" style="margin-top:1rem">
+          <button class="btn-primary" id="modalFavBtn" onclick="toggleFavFromModal()"><i class="fa-regular fa-heart"></i> Add to Favorites</button>
+          <button class="btn-outline" onclick="sendToCompare()"><i class="fa-solid fa-scale-balanced"></i> Compare</button>
+        </div>
+      </div>
+      <button class="modal-close" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-body">
+      <p class="modal-plot" id="modalPlot"></p>
+      <div class="detail-grid" id="modalDetails"></div>
+    </div>
+  </div>
+</div>
+
+
+ 
+<script src="script.js"></script>
+</body>
+</html>
